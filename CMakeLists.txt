@@ -118,6 +118,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
   Vulkan::Vulkan
   Vulkan::volk
   Vulkan::shaderc_combined
+  GPUOpen::VulkanMemoryAllocator
 )
 
 

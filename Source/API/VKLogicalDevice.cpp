@@ -1,6 +1,7 @@
 #include <FlatPCH.h>
 
 #include <volk.h>
+#include <vulkan/vulkan_core.h>
 
 #include "API/VKQueue.h"
 #include "Core/FAssert.h"
@@ -17,7 +18,7 @@ VKLogicalDevice::VKLogicalDevice(
   FLog("Successfully Created VkDevice")
 }
 
-VKLogicalDevice::~VKLogicalDevice() {}
+VKLogicalDevice::~VKLogicalDevice() { vkDestroyDevice(m_Device, nullptr); }
 
 bool VKLogicalDevice::CreateDevice(
     const std::unique_ptr<VKPhysicalDevice> &phyDevice,

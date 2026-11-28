@@ -6,9 +6,9 @@ set(FLAT_SOURCES
   Source/API/VKPhysicalDevice.cpp
   Source/API/VKQueue.cpp
   Source/API/VKLogicalDevice.cpp
+  Source/API/VMA.cpp
 
   Source/App/App.cpp
   Source/App/Window.cpp
   Source/App/VulkanApp.cpp
-
 )

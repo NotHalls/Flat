@@ -13,7 +13,7 @@ VKPhysicalDevice::VKPhysicalDevice(const std::unique_ptr<VKInstance> &instance)
   FLog("Successfully Discovered A Physical Device!");
 }
 
-VKPhysicalDevice::~VKPhysicalDevice() {}
+VKPhysicalDevice::~VKPhysicalDevice() = default;
 
 bool VKPhysicalDevice::Initialize(const std::unique_ptr<VKInstance> &instance)
 {

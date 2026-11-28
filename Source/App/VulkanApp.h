@@ -8,6 +8,7 @@
 #include "API/VKPhysicalDevice.h"
 #include "API/VKQueue.h"
 #include "API/VKSurface.h"
+#include "API/VMA.h"
 #include "App/Window.h"
 
 namespace Flat
@@ -20,6 +21,8 @@ private:
   std::unique_ptr<VKPhysicalDevice> m_PhysicalDevice = nullptr;
   std::unique_ptr<VKQueue> m_Queue = nullptr;
   std::unique_ptr<VKLogicalDevice> m_LogicalDevice = nullptr;
+
+  std::unique_ptr<VMA> m_VMA = nullptr;
 
 private:
   bool Initialize(const std::unique_ptr<FWindow> &window);

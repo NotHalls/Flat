@@ -10,6 +10,7 @@
 
 #include "SDL3/SDL_vulkan.h"
 #include "VKInstance.h"
+#include <Globals/GlobalDefines.h>
 
 namespace Flat
 {
@@ -60,13 +61,14 @@ bool VKInstance::Initialize()
     return false;
   }
 
-  VkApplicationInfo VkAppInfo{.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO,
-                              .pApplicationName = "Flat",
-                              .applicationVersion =
-                                  VK_MAKE_API_VERSION(0, 0, 0, 1),
-                              .pEngineName = "Flat Engine",
-                              .engineVersion = VK_MAKE_API_VERSION(0, 0, 0, 1),
-                              .apiVersion = VK_API_VERSION_1_4};
+  VkApplicationInfo VkAppInfo{
+      .sType = VK_STRUCTURE_TYPE_APPLICATION_INFO,
+      .pApplicationName = "Flat",
+      .applicationVersion = VK_MAKE_API_VERSION(0, 0, 0, 1),
+      .pEngineName = "Flat Engine",
+      .engineVersion = VK_MAKE_API_VERSION(0, 0, 0, 1),
+      .apiVersion = FLAT_CURRENT_VK_VERSION,
+  };
 
   // VK Extensions
   uint32_t requiredSDLExtensionCount = 0;

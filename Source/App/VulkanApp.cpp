@@ -18,7 +18,7 @@ VulkanApp::VulkanApp(const std::unique_ptr<FWindow> &window)
   FLog("Successfully Initialized Vulkan App");
 }
 
-VulkanApp::~VulkanApp() {}
+VulkanApp::~VulkanApp() = default;
 
 bool VulkanApp::Initialize(const std::unique_ptr<FWindow> &window)
 {
@@ -53,6 +53,14 @@ bool VulkanApp::Initialize(const std::unique_ptr<FWindow> &window)
      !m_LogicalDevice)
   {
     FLogError("Failed To Create VKLogicalDevice...");
+    return false;
+  }
+
+  if(m_VMA =
+         std::make_unique<VMA>(m_Instance, m_PhysicalDevice, m_LogicalDevice);
+     !m_VMA)
+  {
+    FLogError("Failed To Create VMA...");
     return false;
   }
 

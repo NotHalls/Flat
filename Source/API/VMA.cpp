@@ -1,0 +1,51 @@
+#include <FlatPCH.h>
+
+#include <volk.h>
+#define VMA_STATIC_VULKAN_FUNCTIONS 0
+#define VMA_DYNAMIC_VULKAN_FUNCTIONS 1
+#define VMA_IMPLEMENTATION
+#include <vk_mem_alloc.h>
+#include <vulkan/vulkan_core.h>
+
+#include "Core/FAssert.h"
+#include "Core/FLog.h"
+#include "Globals/GlobalDefines.h"
+#include "VMA.h"
+
+namespace Flat
+{
+VMA::VMA(const std::unique_ptr<VKInstance> &vkInstance,
+         const std::unique_ptr<VKPhysicalDevice> &phyDevice,
+         const std::unique_ptr<VKLogicalDevice> &logicalDevice)
+{
+  FAssert(Initialize(vkInstance, phyDevice, logicalDevice),
+          "Failed To Initalize VMA...");
+  FLog("Successfully Initialized VMA!");
+}
+
+VMA::~VMA() { vmaDestroyAllocator(m_VmaAllocator); }
+
+bool VMA::Initialize(const std::unique_ptr<VKInstance> &vkInstance,
+                     const std::unique_ptr<VKPhysicalDevice> &phyDevice,
+                     const std::unique_ptr<VKLogicalDevice> &logicalDevice)
+{
+  VmaVulkanFunctions vulkanFunctions{};
+  VmaAllocatorCreateInfo vmaAllocCreateInfo{
+      .flags = VMA_ALLOCATOR_CREATE_BUFFER_DEVICE_ADDRESS_BIT,
+      .physicalDevice = phyDevice->Get(),
+      .device = logicalDevice->Get(),
+      .pVulkanFunctions = &vulkanFunctions,
+      .instance = vkInstance->Get(),
+      .vulkanApiVersion = FLAT_CURRENT_VK_VERSION,
+  };
+
+  vmaImportVulkanFunctionsFromVolk(&vmaAllocCreateInfo, &vulkanFunctions);
+  if(vmaCreateAllocator(&vmaAllocCreateInfo, &m_VmaAllocator) != VK_SUCCESS)
+  {
+    FLogError("Failed To Create VmaAllocator...");
+    return false;
+  }
+
+  return true;
+}
+} // namespace Flat
