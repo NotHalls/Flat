@@ -13,7 +13,7 @@ FWindow::FWindow(std::string windowName, int width, int height)
 {
   m_Window = nullptr;
 
-  F_ASSERT(Initialize(), "Failed To Create FWindow");
+  FAssert(Initialize(), "Failed To Create FWindow");
   FLog("Successfully Created An FWindow!");
 }
 

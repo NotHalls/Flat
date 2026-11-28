@@ -1,5 +1,9 @@
 #include <FlatPCH.h>
 
+#include "API/VKInstance.h"
+#include "API/VKSurface.h"
+#include "App/VulkanApp.h"
+#include "Core/FLog.h"
 #include "SDL3/SDL_events.h"
 
 #include "App.h"
@@ -10,14 +14,26 @@ namespace Flat
 {
 App::App(std::string appName, int windowW, int windowH)
 {
-  F_ASSERT(Initialize(appName, windowW, windowH),
-           "Failed To Initialize Application");
+  FAssert(Initialize(appName, windowW, windowH),
+          "Failed To Initialize Application");
+  FLog("Successfully Created An Application With Name " + appName);
 }
 App::~App() {}
 
 bool App::Initialize(std::string appName, int windowW, int windowH)
 {
-  m_Window = std::make_unique<FWindow>(appName, windowW, windowH);
+  if(m_Window = std::make_unique<FWindow>(appName, windowW, windowH); !m_Window)
+  {
+    FLogError("Failed To Create Window For Application...");
+    return false;
+  }
+
+  if(m_VulkanApp = std::make_unique<VulkanApp>(m_Window); !m_VulkanApp)
+  {
+    FLogError("Failed To Initialize Vulkan App...");
+    return false;
+  }
+
   return true;
 }
 
