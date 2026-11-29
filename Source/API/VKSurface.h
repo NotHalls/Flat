@@ -22,6 +22,8 @@ public:
   VKSurface(SDL_Window *window, VkInstance instance);
   ~VKSurface();
 
+  void Destroy();
+
   // Getters
   VkSurfaceKHR Get() { return m_Surface; }
 };

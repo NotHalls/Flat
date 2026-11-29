@@ -7,6 +7,7 @@ set(FLAT_SOURCES
   Source/API/VKQueue.cpp
   Source/API/VKLogicalDevice.cpp
   Source/API/VMA.cpp
+  Source/API/Swapchain.cpp
 
   Source/App/App.cpp
   Source/App/Window.cpp

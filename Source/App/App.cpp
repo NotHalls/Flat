@@ -61,6 +61,9 @@ void App::Run()
 void App::Quit()
 {
   FLog("Quiting Application...");
+
+  m_VulkanApp->Destroy();
+
   SDL_Quit();
 }
 } // namespace Flat

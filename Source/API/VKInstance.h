@@ -19,6 +19,8 @@ public:
   VKInstance();
   ~VKInstance();
 
+  void Destroy();
+
   // Getters
   VkInstance Get() { return m_Instance; }
 };

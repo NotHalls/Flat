@@ -26,6 +26,8 @@ public:
       const std::unique_ptr<VKLogicalDevice> &logicalDevice);
   ~VMA();
 
+  void Destroy();
+
   VmaAllocator Get() { return m_VmaAllocator; }
 };
 } // namespace Flat

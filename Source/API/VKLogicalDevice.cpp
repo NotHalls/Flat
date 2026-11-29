@@ -18,7 +18,21 @@ VKLogicalDevice::VKLogicalDevice(
   FLog("Successfully Created VkDevice")
 }
 
-VKLogicalDevice::~VKLogicalDevice() { vkDestroyDevice(m_Device, nullptr); }
+VKLogicalDevice::~VKLogicalDevice()
+{
+  if(m_Device)
+    FAssert(
+        false,
+        "Cannot Destroy VKLogicalDevice. Resources Weren't Cleared Correctly!");
+}
+
+void VKLogicalDevice::Destroy()
+{
+  if(!m_Device)
+    return;
+  vkDestroyDevice(m_Device, nullptr);
+  m_Device = nullptr;
+}
 
 bool VKLogicalDevice::CreateDevice(
     const std::unique_ptr<VKPhysicalDevice> &phyDevice,

@@ -8,6 +8,7 @@
 #include <vulkan/vulkan.h>
 #include <vulkan/vulkan_core.h>
 
+#include "Core/FAssert.h"
 #include "SDL3/SDL_vulkan.h"
 #include "VKInstance.h"
 #include <Globals/GlobalDefines.h>
@@ -48,7 +49,16 @@ VKInstance::VKInstance()
 VKInstance::~VKInstance()
 {
   if(m_Instance)
+    FAssert(
+        false,
+        "Cannot Destroy VKInstance. Resources Weren't Destroyed Correctly!");
+}
+
+void VKInstance::Destroy()
+{
+  if(m_Instance)
     vkDestroyInstance(m_Instance, nullptr);
+  m_Instance = nullptr;
 
   volkFinalize();
 }

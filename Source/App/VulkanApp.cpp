@@ -1,8 +1,10 @@
 #include <FlatPCH.h>
 #include <memory>
 
-#include <SDL/SDL_video.h>
+#include <volk.h>
+#include <vulkan/vulkan_core.h>
 
+#include "API/Swapchain.h"
 #include "API/VKLogicalDevice.h"
 #include "API/VKPhysicalDevice.h"
 #include "API/VKQueue.h"
@@ -12,13 +14,50 @@
 
 namespace Flat
 {
+int VulkanApp::m_SwapchainImageFormat = VK_FORMAT_B8G8R8A8_SRGB;
+int VulkanApp::m_DepthBufferImageFormat = VK_FORMAT_D32_SFLOAT;
+
 VulkanApp::VulkanApp(const std::unique_ptr<FWindow> &window)
 {
   FAssert(Initialize(window), "Failed To Initialize VulkanApp...");
   FLog("Successfully Initialized Vulkan App");
 }
 
-VulkanApp::~VulkanApp() = default;
+void VulkanApp::Destroy()
+{
+  if(m_Swapchain)
+  {
+    m_Swapchain->DestroySwapchain(m_PhysicalDevice, m_LogicalDevice, m_Surface,
+                                  m_VMA);
+    m_Swapchain.reset();
+  }
+
+  if(m_VMA)
+  {
+    m_VMA->Destroy();
+    m_VMA.reset();
+  }
+
+  if(m_LogicalDevice)
+  {
+    m_LogicalDevice->Destroy();
+    m_LogicalDevice.reset();
+  }
+
+  if(m_Surface)
+  {
+    m_Surface->Destroy();
+    m_Surface.reset();
+  }
+
+  if(m_Instance)
+  {
+    m_Instance->Destroy();
+    m_Instance.reset();
+  }
+
+  m_PhysicalDevice.reset();
+}
 
 bool VulkanApp::Initialize(const std::unique_ptr<FWindow> &window)
 {
@@ -35,7 +74,8 @@ bool VulkanApp::Initialize(const std::unique_ptr<FWindow> &window)
     return false;
   }
 
-  if(m_PhysicalDevice = std::make_unique<VKPhysicalDevice>(m_Instance);
+  if(m_PhysicalDevice =
+         std::make_unique<VKPhysicalDevice>(m_Instance, m_Surface);
      !m_PhysicalDevice)
   {
     FLogError("Failed To Initialize VKPhysicalDevice...");
@@ -61,6 +101,16 @@ bool VulkanApp::Initialize(const std::unique_ptr<FWindow> &window)
      !m_VMA)
   {
     FLogError("Failed To Create VMA...");
+    return false;
+  }
+
+  if(m_Swapchain = std::make_unique<Swapchain>(
+         static_cast<uint32_t>(window->GetWidth()),
+         static_cast<uint32_t>(window->GetHeight()), m_PhysicalDevice,
+         m_LogicalDevice, m_Surface, m_VMA);
+     !m_Swapchain)
+  {
+    FLogError("Failed To Create Swapchain...");
     return false;
   }
 

@@ -23,7 +23,23 @@ VMA::VMA(const std::unique_ptr<VKInstance> &vkInstance,
   FLog("Successfully Initialized VMA!");
 }
 
-VMA::~VMA() { vmaDestroyAllocator(m_VmaAllocator); }
+VMA::~VMA()
+{
+  if(m_VmaAllocator)
+  {
+    FAssert(false,
+            "Cannot Destroy VMA. Resources Weren't Destroyed Correctly!");
+  }
+}
+
+void VMA::Destroy()
+{
+  if(!m_VmaAllocator)
+    return;
+
+  vmaDestroyAllocator(m_VmaAllocator);
+  m_VmaAllocator = nullptr;
+}
 
 bool VMA::Initialize(const std::unique_ptr<VKInstance> &vkInstance,
                      const std::unique_ptr<VKPhysicalDevice> &phyDevice,

@@ -2,6 +2,7 @@
 
 #include <volk.h>
 
+#include "Core/FAssert.h"
 #include "SDL3/SDL_error.h"
 #include "SDL3/SDL_vulkan.h"
 #include "VKSurface.h"
@@ -17,7 +18,18 @@ VKSurface::VKSurface(SDL_Window *window, VkInstance instance)
 
 VKSurface::~VKSurface()
 {
+  if(m_Surface)
+    FAssert(false,
+            "Cannot Destroy VKSurface. Resources Weren't Destroyed Correctly!");
+}
+
+void VKSurface::Destroy()
+{
+  if(!m_Surface)
+    return;
+
   SDL_Vulkan_DestroySurface(m_Instance, m_Surface, nullptr);
+  m_Surface = nullptr;
 }
 
 bool VKSurface::Initialize()

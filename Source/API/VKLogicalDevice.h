@@ -23,6 +23,8 @@ public:
                   const std::unique_ptr<VKQueue> &vkQueue);
   ~VKLogicalDevice();
 
+  void Destroy();
+
   VkDevice Get() { return m_Device; }
 };
 } // namespace Flat

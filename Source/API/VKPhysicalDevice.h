@@ -2,7 +2,8 @@
 
 #include <memory>
 
-#include <API/VKInstance.h>
+#include "API/VKInstance.h"
+#include "API/VKSurface.h"
 
 struct VkPhysicalDevice_T;
 typedef VkPhysicalDevice_T *VkPhysicalDevice;
@@ -15,10 +16,12 @@ private:
   VkPhysicalDevice m_PhysicalDevice;
 
 private:
-  bool Initialize(const std::unique_ptr<VKInstance> &instance);
+  bool Initialize(const std::unique_ptr<VKInstance> &instance,
+                  const std::unique_ptr<VKSurface> &surface);
 
 public:
-  VKPhysicalDevice(const std::unique_ptr<VKInstance> &instance);
+  VKPhysicalDevice(const std::unique_ptr<VKInstance> &instance,
+                   const std::unique_ptr<VKSurface> &surface);
   ~VKPhysicalDevice();
 
   // Getters
